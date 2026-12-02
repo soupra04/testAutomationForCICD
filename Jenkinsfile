@@ -22,7 +22,7 @@ pipeline {
                         checkout scm
                         bat 'npm ci'
                         bat 'npx playwright install chromium'
-                        bat 'npx playwright test tests/login --workers=1'
+                        bat 'npx playwright test "tests/drag&drop.spec.ts" --workers=1'
                     }
                 }
 
@@ -33,7 +33,7 @@ pipeline {
                         checkout scm
                         bat 'npm ci'
                         bat 'npx playwright install chromium'
-                        bat 'npx playwright test tests/quote --workers=1'
+                        bat 'npx playwright test tests/dropdownSelectOption.spec.ts --workers=1'
                     }
                 }
 
@@ -44,7 +44,7 @@ pipeline {
                         checkout scm
                         bat 'npm ci'
                         bat 'npx playwright install chromium'
-                        bat 'npx playwright test tests/order --workers=1'
+                        bat 'npx playwright test tests/testFileForCICD.spec.ts --workers=1'
                     }
                 }
             }
