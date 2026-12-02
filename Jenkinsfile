@@ -2,6 +2,13 @@
 pipeline {
     agent none
 
+    environment {
+        // Jenkins has no .env file (.gitignore). Match GitHub Actions for public/smoke tests,
+        // or unset SKIP_SF_GLOBAL_SETUP and inject SF_* / SF_VARS via Jenkins credentials.
+        CI = 'true'
+        SKIP_SF_GLOBAL_SETUP = 'true'
+    }
+
     stages {
 
         stage('Parallel Test Execution') {

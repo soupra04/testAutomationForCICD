@@ -1,8 +1,10 @@
 import fs from "fs";
 import dotenv from "dotenv";
 import axios from "axios";
+import { hydrateSfVarsIntoProcessEnv } from "./utils/envConfig";
 
 dotenv.config();
+hydrateSfVarsIntoProcessEnv();
 
 async function fetchSessionId() {
   const loginUrl = process.env.SF_LOGIN_URL || "https://login.salesforce.com";
@@ -11,7 +13,9 @@ async function fetchSessionId() {
   const securityToken = process.env.SF_SECURITY_TOKEN || "";
 
   if (!username || !password) {
-    throw new Error("❌ Missing SF_USERNAME or SF_PASSWORD in .env");
+    throw new Error(
+      "❌ Missing SF_USERNAME or SF_PASSWORD. Set them in .env locally, as Jenkins environment variables, or inside the SF_VARS JSON blob (see docs/org-environment-switch-checklist.md)."
+    );
   }
 
   console.log("🔑 Logging into Salesforce via SOAP API...");
